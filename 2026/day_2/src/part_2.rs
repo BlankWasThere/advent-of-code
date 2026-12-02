@@ -4,11 +4,7 @@ pub fn solve(input: &str) -> u32 {
     let mut sum = 0;
     let mut curr = 1;
 
-    loop {
-        if waypoints.is_empty() {
-            break;
-        }
-
+    while !waypoints.is_empty() {
         waypoints.sort_unstable_by_key(|&next_point| compare_pos(curr, next_point));
 
         let next = waypoints.pop().unwrap();
