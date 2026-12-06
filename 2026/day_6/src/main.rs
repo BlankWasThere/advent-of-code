@@ -25,15 +25,15 @@ fn main() {
     // Part 2
     if let Some(input) = read_input("input_2.txt").expect("should be able to read input 2") {
         println!("========== Part 2 ==========");
-        let (answer, duration) = timeit(|| part_2::solve(&input));
-        println!("Answer ({:?}): {}", duration, answer);
+        let (answer, duration) =
+            timeit(|| part_2::solve(&input, &[(1, (47, 30)), (2, (29, 59)), (3, (56, 35))], 2026));
+        println!("Answer ({:?}): {:?}", duration, answer);
     }
 }
 
 fn timeit<F, T>(f: F) -> (T, Duration)
 where
     F: FnOnce() -> T,
-    T: std::fmt::Display,
 {
     let start = Instant::now();
     (f(), start.elapsed())
